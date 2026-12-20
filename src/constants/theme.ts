@@ -1,65 +1,111 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
+// Central theme tokens for Silk Road Kitchen.
+// Screens and components read colors, spacing, radius, type sizes and touch
+// target sizes from this file so light and dark themes stay consistent.
 
-import '@/global.css';
+export type ThemeMode = 'light' | 'dark';
 
-import { Platform } from 'react-native';
+export type ThemeColors = {
+  background: string;
+  surface: string;
+  border: string;
+  primaryButton: string;
+  primaryButtonText: string;
+  accent: string;
+  text: string;
+  textMuted: string;
+  success: string;
+  danger: string;
+  adras: string[];
+  // Hero photo overlays and text sit on a dark scrim in both themes.
+  heroTitle: string;
+  heroSubtitle: string;
+  heroScrimStrong: string;
+  // Modal backdrop and shadows.
+  scrim: string;
+  shadow: string;
+  // Status badge colors chosen for readable contrast in both themes.
+  badgeConfirmedBackground: string;
+  badgeConfirmedText: string;
+  badgeCancelledBackground: string;
+  badgeCancelledText: string;
+};
 
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+export const lightColors: ThemeColors = {
+  background: '#FAF6EE',
+  surface: '#EAE0CE',
+  border: '#D6C7B0',
+  primaryButton: '#4E3929',
+  primaryButtonText: '#FAF6EE',
+  accent: '#4E3929',
+  text: '#2E2219',
+  textMuted: '#5C4A3A',
+  success: '#2E7D32',
+  danger: '#B3261E',
+  adras: ['#FAF6EE', '#EAE0CE', '#C7B293', '#8E755A'],
+  heroTitle: '#FFFFFF',
+  heroSubtitle: '#F2EFEA',
+  heroScrimStrong: 'rgba(17, 17, 19, 0.78)',
+  scrim: 'rgba(17, 17, 19, 0.6)',
+  shadow: '#000000',
+  badgeConfirmedBackground: '#2E7D32',
+  badgeConfirmedText: '#FFFFFF',
+  badgeCancelledBackground: '#B3261E',
+  badgeCancelledText: '#FFFFFF',
+};
+
+export const darkColors: ThemeColors = {
+  background: '#111113',
+  surface: '#1F2024',
+  border: '#34363D',
+  primaryButton: '#7B1E2E',
+  primaryButtonText: '#F2EFEA',
+  accent: '#D47886',
+  text: '#F2EFEA',
+  textMuted: '#A8A8B0',
+  success: '#4CAF50',
+  danger: '#EF5350',
+  adras: ['#111113', '#2B2D33', '#5A5D66', '#7B1E2E', '#4A111B'],
+  heroTitle: '#FFFFFF',
+  heroSubtitle: '#F2EFEA',
+  heroScrimStrong: 'rgba(17, 17, 19, 0.78)',
+  scrim: 'rgba(17, 17, 19, 0.6)',
+  shadow: '#000000',
+  badgeConfirmedBackground: '#2E7D32',
+  badgeConfirmedText: '#FFFFFF',
+  badgeCancelledBackground: '#B3261E',
+  badgeCancelledText: '#FFFFFF',
+};
+
+export const colorsByMode: Record<ThemeMode, ThemeColors> = {
+  light: lightColors,
+  dark: darkColors,
+};
+
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
-
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+export const radius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 28,
+  pill: 999,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const typography = {
+  body: 18,
+  button: 20,
+  heading: 28,
+  largeHeading: 32,
+  subheading: 22,
+  meta: 16,
+} as const;
+
+export const touchTarget = 56;
